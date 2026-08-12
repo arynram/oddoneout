@@ -32,7 +32,7 @@ export interface RoundData {
   differentWord: string;
   oddOneOutId: string;
   votes: Record<string, string>; // voterId -> votedForId
-  speakerOrder: string[]; // Randomized order of player IDs for description phase
+  startingSpeakerId: string; // The ID of the randomly selected player who starts describing first
 }
 
 interface GameState {
@@ -40,6 +40,7 @@ interface GameState {
   players: Player[];
   difficulty: Difficulty;
   category: Category;
+  discussionTime: number; // in seconds
   round: RoundData | null;
   
   // Actions
@@ -49,7 +50,8 @@ interface GameState {
   updatePlayerName: (id: string, name: string) => void;
   setDifficulty: (difficulty: Difficulty) => void;
   setCategory: (category: Category) => void;
-  startRound: (normalWord: string, differentWord: string, oddOneOutId: string, speakerOrder: string[]) => void;
+  setDiscussionTime: (time: number) => void;
+  startRound: (normalWord: string, differentWord: string, oddOneOutId: string, startingSpeakerId: string) => void;
   submitVote: (voterId: string, votedForId: string) => void;
   setFinalGuessResult: (correct: boolean) => void;
   resetGame: () => void;
@@ -66,6 +68,7 @@ export const useGameStore = create<GameState>((set) => ({
   ],
   difficulty: 'MEDIUM',
   category: 'RANDOM',
+  discussionTime: 60,
   round: null,
 
   setPhase: (phase) => set({ phase }),
@@ -90,14 +93,15 @@ export const useGameStore = create<GameState>((set) => ({
 
   setDifficulty: (difficulty) => set({ difficulty }),
   setCategory: (category) => set({ category }),
+  setDiscussionTime: (time) => set({ discussionTime: time }),
 
-  startRound: (normalWord, differentWord, oddOneOutId, speakerOrder) => set({
+  startRound: (normalWord, differentWord, oddOneOutId, startingSpeakerId) => set({
     phase: 'PASS_AND_PLAY',
     round: {
       normalWord,
       differentWord,
       oddOneOutId,
-      speakerOrder,
+      startingSpeakerId,
       votes: {}
     }
   }),

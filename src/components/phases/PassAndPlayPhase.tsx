@@ -53,6 +53,7 @@ export function PassAndPlayPhase() {
             initial={{ opacity: 0, rotateY: 90 }}
             animate={{ opacity: 1, rotateY: 0 }}
             exit={{ opacity: 0, rotateY: -90 }}
+            transition={{ duration: 0.4, type: "spring", bounce: 0.3 }}
             className="w-full flex flex-col items-center"
           >
             <h2 className="text-2xl font-bold mb-8 text-neutral-400">{currentPlayer.name}'s Turn</h2>
@@ -73,6 +74,7 @@ export function PassAndPlayPhase() {
             initial={{ opacity: 0, rotateY: 90 }}
             animate={{ opacity: 1, rotateY: 0 }}
             exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.4, type: "spring", bounce: 0.3 }}
             className="w-full flex flex-col items-center"
           >
             <h2 className="text-2xl font-bold mb-8 text-neutral-400">{currentPlayer.name}'s Turn</h2>

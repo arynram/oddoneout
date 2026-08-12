@@ -6,8 +6,8 @@ import { useGameStore } from "@/store/gameStore";
 import { Button } from "@/components/ui/Button";
 
 export function DiscussionPhase() {
-  const setPhase = useGameStore(state => state.setPhase);
-  const [timeLeft, setTimeLeft] = useState(60);
+  const { setPhase, discussionTime } = useGameStore();
+  const [timeLeft, setTimeLeft] = useState(discussionTime);
   const [timerActive, setTimerActive] = useState(false);
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export function DiscussionPhase() {
             fill="none"
             strokeDasharray={2 * Math.PI * 88}
             initial={{ strokeDashoffset: 0 }}
-            animate={{ strokeDashoffset: 2 * Math.PI * 88 * (1 - (timeLeft / 60)) }}
+            animate={{ strokeDashoffset: 2 * Math.PI * 88 * (1 - (timeLeft / discussionTime)) }}
             transition={{ duration: 1, ease: "linear" }}
             strokeLinecap="round"
           />
@@ -64,7 +64,7 @@ export function DiscussionPhase() {
         </span>
       </div>
 
-      {!timerActive && timeLeft === 60 ? (
+      {!timerActive && timeLeft === discussionTime ? (
         <Button size="lg" onClick={() => setTimerActive(true)} className="w-full bg-blue-600 hover:bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.3)]">
           START DISCUSSION
         </Button>

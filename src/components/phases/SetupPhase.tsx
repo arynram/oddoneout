@@ -15,8 +15,10 @@ export function SetupPhase() {
     updatePlayerName,
     category,
     difficulty,
+    discussionTime,
     setCategory,
     setDifficulty,
+    setDiscussionTime,
     startRound
   } = useGameStore();
 
@@ -32,13 +34,11 @@ export function SetupPhase() {
     const normalWord = useWord1AsNormal ? pair.word1 : pair.word2;
     const differentWord = useWord1AsNormal ? pair.word2 : pair.word1;
 
-    // Randomize speaking order
-    const speakerOrder = [...players]
-      .map(p => ({ p, sort: Math.random() }))
-      .sort((a, b) => a.sort - b.sort)
-      .map(({ p }) => p.id);
+    // Pick random starting speaker
+    const startingSpeakerIndex = Math.floor(Math.random() * players.length);
+    const startingSpeakerId = players[startingSpeakerIndex].id;
 
-    startRound(normalWord, differentWord, oddOneOutId, speakerOrder);
+    startRound(normalWord, differentWord, oddOneOutId, startingSpeakerId);
   };
 
   const categories: Category[] = ['RANDOM', 'FOOD', 'ANIMALS', 'MOVIES', 'PLACES', 'OBJECTS', 'TECHNOLOGY'];
@@ -73,6 +73,20 @@ export function SetupPhase() {
             >
               {categories.map(c => <option key={c} value={c} className="bg-neutral-900">{c}</option>)}
             </select>
+          </div>
+          <div>
+            <label className="text-sm text-neutral-400 mb-2 block">Discussion Timer</label>
+            <div className="flex gap-2">
+              {[30, 60, 90, 120].map(time => (
+                <button
+                  key={time}
+                  onClick={() => setDiscussionTime(time)}
+                  className={`flex-1 py-2 rounded-xl text-sm font-medium transition-colors ${discussionTime === time ? 'bg-purple-600 text-white' : 'bg-white/5 text-neutral-400 hover:bg-white/10'}`}
+                >
+                  {time}s
+                </button>
+              ))}
+            </div>
           </div>
           <div>
             <label className="text-sm text-neutral-400 mb-2 block">Difficulty</label>
